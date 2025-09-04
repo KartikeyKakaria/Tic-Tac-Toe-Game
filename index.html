@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TIC TAC TOE</title>
+    <link rel="stylesheet" href="css/index.css" />
+    <script src="script/index.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      body {
+        font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS",
+          sans-serif;
+      }
+      .container {
+        width: 100%;
+        padding: 5px;
+        font-size: large;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="grid">
+        <div class="gridchild turn">
+          <i class="fa-solid fa-x turquoise"></i>
+          <p>Player 1, you're up</p>
+        </div>
+        <!-- dropwdown menu -->
+        <div class="gridchild menu">
+          <button class="menu-btn">
+            Actions
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="items border hidden">
+            <button>RESET</button>
+            <button>New Round</button>
+          </div>
+        </div>
+        <!-- game board -->
+        <div class="gridchild square shadow"></div>
+        <div class="gridchild square shadow"></div>
+        <div class="gridchild square shadow"></div>
+        <div class="gridchild square shadow"></div>
+        <div class="gridchild square shadow"></div>
+        <div class="gridchild square shadow"></div>
+        <div class="gridchild square shadow"></div>
+        <div class="gridchild square shadow"></div>
+        <div class="gridchild square shadow"></div>
+
+        <!-- scoreboard -->
+        <div class="gridchild score shadow" style="background-color: var(--turquoise);">
+          <p>Player 1</p>
+          <span>0 wins</span>
+        </div>
+        <div class="gridchild score shadow" style="background-color: var(--light-gray);">
+          <p>Ties</p>
+          <span>0</span>
+        </div>
+        <div class="gridchild score shadow" style="background-color: var(--yellow);">
+          <p>Player 2</p>
+          <span>0 wins</span>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p>
+        Original Project by
+        <a href="https://github.com/KartikeyKakaria">Kartikey Kakaria</a>
+      </p>
+    </footer>
+
+    <!-- Modal pop up  -->
+     <div class="modal hidden">
+      <div class="modal-contents">
+        <p>Player 1 Wins!</p>
+        <button>Play again</button>
+      </div>
+     </div>
+  </body>
+</html>
