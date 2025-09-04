@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TIC TAC TOE</title>
     <link rel="stylesheet" href="css/index.css" />
-    <script src="script/index.js"></script>
+    <script src="script/index.js" defer></script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
@@ -33,37 +33,46 @@
           <p>Player 1, you're up</p>
         </div>
         <!-- dropwdown menu -->
-        <div class="gridchild menu">
-          <button class="menu-btn">
+        <div class="gridchild menu" id="menu">
+          <button class="menu_btn">
             Actions
             <i class="fa-solid fa-chevron-down"></i>
           </button>
           <div class="items border hidden">
-            <button>RESET</button>
-            <button>New Round</button>
+            <button id="reset_btn">RESET</button>
+            <button id="new_round_btn">New Round</button>
           </div>
         </div>
         <!-- game board -->
-        <div class="gridchild square shadow"></div>
-        <div class="gridchild square shadow"></div>
-        <div class="gridchild square shadow"></div>
-        <div class="gridchild square shadow"></div>
-        <div class="gridchild square shadow"></div>
-        <div class="gridchild square shadow"></div>
-        <div class="gridchild square shadow"></div>
-        <div class="gridchild square shadow"></div>
-        <div class="gridchild square shadow"></div>
+        <div id="1" class="gridchild square shadow"></div>
+        <div id="2" class="gridchild square shadow"></div>
+        <div id="3" class="gridchild square shadow"></div>
+        <div id="4" class="gridchild square shadow"></div>
+        <div id="5" class="gridchild square shadow"></div>
+        <div id="6" class="gridchild square shadow"></div>
+        <div id="7" class="gridchild square shadow"></div>
+        <div id="8" class="gridchild square shadow"></div>
+        <div id="9" class="gridchild square shadow"></div>
 
         <!-- scoreboard -->
-        <div class="gridchild score shadow" style="background-color: var(--turquoise);">
+        <div
+          class="gridchild score shadow"
+          style="background-color: var(--turquoise)"
+        >
           <p>Player 1</p>
           <span>0 wins</span>
         </div>
-        <div class="gridchild score shadow" style="background-color: var(--light-gray);">
+        <div
+          class="gridchild score shadow"
+          style="background-color: var(--light-gray)"
+        >
           <p>Ties</p>
           <span>0</span>
         </div>
-        <div class="gridchild score shadow" style="background-color: var(--yellow);">
+        <div
+          class="gridchild score shadow"
+          style="background-color: var(--yellow)"
+        >
           <p>Player 2</p>
           <span>0 wins</span>
         </div>
@@ -77,11 +86,11 @@
     </footer>
 
     <!-- Modal pop up  -->
-     <div class="modal hidden">
+    <div class="modal hidden">
       <div class="modal-contents">
         <p>Player 1 Wins!</p>
         <button>Play again</button>
       </div>
-     </div>
+    </div>
   </body>
 </html>
