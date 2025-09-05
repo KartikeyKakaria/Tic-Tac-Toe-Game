@@ -32,12 +32,15 @@ const App = {
     turn: document.querySelector(".turn"),
     p1: document.getElementById("wins1"),
     p2: document.getElementById("wins2"),
+    ties: document.getElementById("ties"),
   },
   state: {
     currentPlayer: 1,
     boxes: initialBoxes,
     winMsg: "",
     wins: [0, 0],
+    ties: 0,
+    boxesFilled: 0,
   },
 
   init() {
@@ -61,6 +64,7 @@ const App = {
     App.$.squares.forEach((square) => {
       square.replaceChildren();
     });
+    App.state.boxesFilled = 0;
     App.state.boxes = {
       1: "",
       2: "",
@@ -108,11 +112,14 @@ const App = {
           App.state.boxes[square.id] = "o";
         }
         square.replaceChildren(icon);
+        App.state.boxesFilled += 1;
+
+        //Game Won
         if (App.checkWin()) {
           //update no. of wins section
-          App.state.wins[App.state.currentPlayer-1] += 1;
+          App.state.wins[App.state.currentPlayer - 1] += 1;
           App.$[`p${currentPlayer}`].innerText = `${
-            App.state.wins[App.state.currentPlayer-1]
+            App.state.wins[App.state.currentPlayer - 1]
           } wins`;
 
           // pop up play again modal
@@ -120,11 +127,20 @@ const App = {
           App.$.modal.classList.toggle("hidden");
 
           //reset
+          App.resetBoard();
           App.state.currentPlayer = 1;
           App.$.turn.innerHTML = `
                       <i class="fa-solid fa-x yellow"></i>
                       <p class="yellow"> Player 1, You're Up </p>
             `;
+        }
+        // Game Tied
+        else if (App.state.boxesFilled === 9) {
+          App.$.winMsg.innerText = "Game Tied!";
+          App.$.modal.classList.toggle("hidden");
+          App.state.ties += 1;
+          App.$.ties.innerText = App.state.ties;
+          App.resetBoard();
         } else {
           if (currentPlayer == 2) {
             App.state.currentPlayer = 1;
