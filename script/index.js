@@ -30,11 +30,14 @@ const App = {
     winMsg: document.getElementById("win_msg"),
     playAgain: document.getElementById("play_again"),
     turn: document.querySelector(".turn"),
+    p1: document.getElementById("wins1"),
+    p2: document.getElementById("wins2"),
   },
   state: {
     currentPlayer: 1,
     boxes: initialBoxes,
     winMsg: "",
+    wins: [0, 0],
   },
 
   init() {
@@ -71,6 +74,9 @@ const App = {
     };
   },
   registerEvents() {
+    window.addEventListener("click", () => {
+      // App.$.menuItems.classList.toggle("hidden");
+    });
     App.$.menu.addEventListener("click", (e) => {
       App.$.menuItems.classList.toggle("hidden");
     });
@@ -91,7 +97,6 @@ const App = {
     App.$.squares.forEach((square) => {
       // <i class="fa-solid fa-x turquoise"></i>
       square.addEventListener("click", (e) => {
-        console.log(App.state.boxes);
         const currentPlayer = App.state.currentPlayer;
         if (App.state.boxes[square.id] !== "") return;
         const icon = document.createElement("i");
@@ -104,8 +109,17 @@ const App = {
         }
         square.replaceChildren(icon);
         if (App.checkWin()) {
+          //update no. of wins section
+          App.state.wins[App.state.currentPlayer-1] += 1;
+          App.$[`p${currentPlayer}`].innerText = `${
+            App.state.wins[App.state.currentPlayer-1]
+          } wins`;
+
+          // pop up play again modal
           App.$.winMsg.innerText = `Player ${App.state.currentPlayer} won!`;
           App.$.modal.classList.toggle("hidden");
+
+          //reset
           App.state.currentPlayer = 1;
           App.$.turn.innerHTML = `
                       <i class="fa-solid fa-x yellow"></i>
