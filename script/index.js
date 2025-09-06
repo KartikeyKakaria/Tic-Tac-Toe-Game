@@ -20,6 +20,7 @@ const initialBoxes = {
   9: "",
 };
 const App = {
+  //* Document Elements
   $: {
     menu: document.querySelector(".menu_btn"),
     menuItems: document.querySelector(".items"),
@@ -47,6 +48,7 @@ const App = {
     App.registerEvents();
   },
 
+  // Utilities
   checkWin() {
     let win = false;
     winningPatterns.forEach((line) => {
@@ -60,6 +62,7 @@ const App = {
     });
     return win;
   },
+
   resetBoard() {
     App.$.squares.forEach((square) => {
       square.replaceChildren();
@@ -77,31 +80,48 @@ const App = {
       9: "",
     };
   },
+
+  setPlayer(player_no) {
+    App.state.currentPlayer = player_no;
+    App.$.turn.innerHTML = `
+                    <i class="fa-solid ${
+                      player_no == 1 ? "fa-x yellow" : "fa-o turquoise"
+                    }"></i>
+                    <p class="${
+                      player_no == 1 ? "yellow" : "turquoise"
+                    }"> Player ${player_no}, You're Up </p>
+            `;
+  },
+
   registerEvents() {
-    window.addEventListener("click", () => {
-      // App.$.menuItems.classList.toggle("hidden");
-    });
+
     App.$.menu.addEventListener("click", (e) => {
       App.$.menuItems.classList.toggle("hidden");
     });
 
     App.$.resetBtn.addEventListener("click", () => {
       App.resetBoard();
+      setTimeout(App.$.menuItems.classList.toggle("hidden"), 200);
     });
 
     App.$.newRoundBtn.addEventListener("click", (e) => {
       App.resetBoard();
+      this.setPlayer(1);
+      setTimeout(App.$.menuItems.classList.toggle("hidden"), 200);
     });
 
     App.$.playAgain.addEventListener("click", () => {
       App.resetBoard();
+      this.setPlayer(1);
       App.$.modal.classList.toggle("hidden");
     });
 
     App.$.squares.forEach((square) => {
-      // <i class="fa-solid fa-x turquoise"></i>
       square.addEventListener("click", (e) => {
+        //fetching current player
         const currentPlayer = App.state.currentPlayer;
+
+        //working of the tic tac toe boxes
         if (App.state.boxes[square.id] !== "") return;
         const icon = document.createElement("i");
         if (currentPlayer == 1) {
@@ -125,14 +145,6 @@ const App = {
           // pop up play again modal
           App.$.winMsg.innerText = `Player ${App.state.currentPlayer} won!`;
           App.$.modal.classList.toggle("hidden");
-
-          //reset
-          App.resetBoard();
-          App.state.currentPlayer = 1;
-          App.$.turn.innerHTML = `
-                      <i class="fa-solid fa-x yellow"></i>
-                      <p class="yellow"> Player 1, You're Up </p>
-            `;
         }
         // Game Tied
         else if (App.state.boxesFilled === 9) {
@@ -141,20 +153,11 @@ const App = {
           App.state.ties += 1;
           App.$.ties.innerText = App.state.ties;
           App.resetBoard();
-        } else {
-          if (currentPlayer == 2) {
-            App.state.currentPlayer = 1;
-            App.$.turn.innerHTML = `
-                      <i class="fa-solid fa-x yellow"></i>
-                      <p class="yellow"> Player 1, You're Up </p>
-            `;
-          } else {
-            App.state.currentPlayer = 2;
-            App.$.turn.innerHTML = `
-              <i class="fa-solid fa-o turquoise"></i>
-              <p class = "turquoise">Player 2, You're Up </p>
-            `;
-          }
+          this.setPlayer(1);
+        }
+        //change player turns
+        else {
+          currentPlayer == 2 ? App.setPlayer(1) : App.setPlayer(2);
         }
       });
     });
